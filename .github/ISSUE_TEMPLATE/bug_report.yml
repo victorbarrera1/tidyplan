@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in tidyplan does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got instead. If a file ended up somewhere unexpected, say so first.
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: tidyplan.toml (remove anything private)
+      render: toml
+  - type: textarea
+    id: output
+    attributes:
+      label: Command output
+      description: Replace real file names with made-up ones if they are private.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      placeholder: "tidyplan 0.1.0, Python 3.12, Windows 11, model builtin"
+    validations:
+      required: true

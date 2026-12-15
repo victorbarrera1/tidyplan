@@ -1,0 +1,19 @@
+name: Feature request
+description: An idea that would make tidyplan more useful or more trustworthy.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Which folder are you trying to keep tidy, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like tidyplan to do
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today instead
