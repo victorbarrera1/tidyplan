@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ruff
+      - run: ruff check src tests scripts
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: windows-latest
+            python: "3.13"
+          - os: macos-latest
+            python: "3.13"
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: pip install .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Smoke test on a messy folder
+        shell: bash
+        env:
+          TIDYPLAN_HOME: ${{ runner.temp }}/tidyplan-home
+        run: |
+          mkdir -p "$RUNNER_TEMP/Downloads" && cd "$RUNNER_TEMP/Downloads"
+          for f in factura-11.pdf "Screenshot 1.png" setup.exe song.mp3 notes.md mystery.xyz; do echo hi > "$f"; done
+          touch -t 202501010000 *
+          tidyplan init
+          tidyplan plan
+          tidyplan apply --yes
+          test -f Installers/setup.exe && test -f mystery.xyz
+          tidyplan where factura
+          tidyplan undo
+          test -f setup.exe && test ! -d Installers

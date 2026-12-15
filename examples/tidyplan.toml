@@ -1,0 +1,52 @@
+# An example rules file for a Downloads folder. Copy it next to your files as tidyplan.toml,
+# or let `tidyplan init` draft one from what is actually there.
+
+[settings]
+min_age_seconds = 60
+confidence = 0.7
+include_hidden = false
+
+[[rule]]
+name = "Invoices and receipts"
+dest = "Documents/Invoices/{year}"
+extensions = ["pdf", "xml", "png", "jpg"]
+name_contains = ["factura", "boleta", "invoice", "receipt", "recibo"]
+
+[[rule]]
+name = "Screenshots"
+dest = "Images/Screenshots/{year}/{month}"
+extensions = ["png", "jpg", "heic"]
+name_contains = ["screenshot", "screen shot", "captura"]
+
+[[rule]]
+name = "University"
+dest = "Uni/{year}"
+extensions = ["pdf", "docx", "pptx"]
+name_contains = ["guia", "solemne", "certamen", "apunte", "lecture", "syllabus"]
+
+[[rule]]
+name = "Big old videos"
+dest = "Archive/Videos"
+extensions = ["mp4", "mov", "mkv"]
+min_size = "500MB"
+older_than_days = 90
+
+[[rule]]
+name = "Installers"
+dest = "Installers"
+extensions = ["dmg", "pkg", "exe", "msi", "deb", "appimage"]
+
+[[rule]]
+name = "3D printing"
+dest = "3D/{ext}"
+extensions = ["stl", "3mf", "gcode", "step"]
+
+[[rule]]
+name = "Images"
+dest = "Images/{year}"
+extensions = ["jpg", "jpeg", "png", "heic", "webp", "gif"]
+
+[[rule]]
+name = "PDFs"
+dest = "Documents/PDF"
+extensions = ["pdf"]
