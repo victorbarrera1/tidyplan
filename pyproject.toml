@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tidyplan"
+dynamic = ["version"]
+description = "Organize messy folders with AI you can review: the model drafts rules, you check the plan, one command undoes it."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Víctor Barrera" }]
+keywords = ["files", "organizer", "downloads", "llm", "ollama", "undo", "cli", "automation", "declutter"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Filesystems",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/victorbarrera1/tidyplan"
+Issues = "https://github.com/victorbarrera1/tidyplan/issues"
+Changelog = "https://github.com/victorbarrera1/tidyplan/blob/main/CHANGELOG.md"
+
+[project.scripts]
+tidyplan = "tidyplan.cli:main"
+
+[tool.hatch.version]
+path = "src/tidyplan/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tidyplan"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
