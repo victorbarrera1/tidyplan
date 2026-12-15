@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - `tidyplan init` drafts a `tidyplan.toml` rules file from the file names in a folder.
@@ -19,4 +21,5 @@ All notable changes to this project are documented here. The format follows
 - Models: `builtin` offline heuristics, `ollama:<model>` and `openai:<model>` (any OpenAI-compatible server).
 - File contents are only shared with a model when you pass `--share-text`.
 
-[Unreleased]: https://github.com/victorbarrera1/tidyplan/commits/develop
+[Unreleased]: https://github.com/victorbarrera1/tidyplan/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/victorbarrera1/tidyplan/releases/tag/v0.1.0
